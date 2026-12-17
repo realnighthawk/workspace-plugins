@@ -1,0 +1,32 @@
+{
+  "name": "nighthawk",
+  "displayName": "Nighthawk Archive",
+  "description": "Read and write your Archive workspace from your agent. Ships the notebook-authoring skill and the Archive MCP server, whose tools can read content, edit or delete pages, blocks, records and files, send workspace chat messages, publish public links, and change workspace access. Sign-in uses Archive's own OAuth client.",
+  "version": "0.2.1",
+  "author": {
+    "name": "Nighthawk Labs",
+    "url": "https://archive.nighthawklabs.org"
+  },
+  "homepage": "https://archive.nighthawklabs.org",
+  "license": "Apache-2.0",
+  "keywords": [
+    "archive",
+    "mcp",
+    "authoring",
+    "notebook"
+  ],
+  "skills": "./skills/",
+  "userConfig": {
+    "mcp_url": {
+      "type": "string",
+      "title": "Archive MCP URL",
+      "description": "Archive cloud by default. For a self-hosted deployment, enter its HTTPS /mcp endpoint. Sign-in uses OAuth.",
+      "default": "https://archive-api.nighthawklabs.org/mcp"
+    }
+  },
+  "icon": ".claude-plugin/icon.png",
+  "documentationUrl": "https://archive.nighthawklabs.org/support.html",
+  "supportUrl": "https://archive.nighthawklabs.org/support.html",
+  "privacyPolicyUrl": "https://archive.nighthawklabs.org/privacy.html",
+  "termsOfServiceUrl": "https://archive.nighthawklabs.org/terms.html"
+}

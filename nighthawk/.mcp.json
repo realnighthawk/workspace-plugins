@@ -1,0 +1,9 @@
+{
+  "$schema": "https://json.schemastore.org/mcp.json",
+  "mcpServers": {
+    "archive": {
+      "type": "http",
+      "url": "${user_config.mcp_url}"
+    }
+  }
+}

@@ -1,0 +1,40 @@
+# Nighthawk Archive plugins
+
+Public Claude Code plugin source for [Archive](https://archive.nighthawklabs.org).
+This repository contains the `nighthawk` plugin submitted to the Claude plugin
+directory.
+
+## Install
+
+In Claude Code, add this marketplace and install the plugin:
+
+```text
+/plugin marketplace add realnighthawk/workspace-plugins
+/plugin install nighthawk@nighthawk
+```
+
+Or install it from the Claude directory.
+
+The plugin ships the `notebook-authoring` skill and connects to the Archive MCP
+server over OAuth. Its tools can read and write workspaces, including creating
+and deleting content, sending workspace chat messages, publishing pages as
+public links, and changing workspace access. See
+[nighthawk/README.md](nighthawk/README.md) for the complete capability,
+privacy, support and self-hosting details.
+
+## Repository layout
+
+```text
+.
+├── .claude-plugin/marketplace.json   the nighthawk marketplace
+├── LICENSE                           Apache-2.0
+└── nighthawk/                        the Claude Code plugin bundle
+    ├── .claude-plugin/plugin.json
+    ├── .claude-plugin/icon.png
+    ├── .mcp.json
+    ├── README.md
+    └── skills/notebook-authoring/
+```
+
+When submitting a plugin bundle to the Claude directory, use repository
+`realnighthawk/workspace-plugins` and plugin path `nighthawk`.

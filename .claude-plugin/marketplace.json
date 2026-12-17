@@ -1,0 +1,23 @@
+{
+  "$schema": "https://anthropic.com/claude-code/marketplace.schema.json",
+  "name": "nighthawk",
+  "metadata": {
+    "description": "Nighthawk Labs plugins for working with an Archive workspace."
+  },
+  "owner": {
+    "name": "Nighthawk Labs",
+    "url": "https://github.com/realnighthawk/workspace-plugins"
+  },
+  "plugins": [
+    {
+      "name": "nighthawk",
+      "description": "Work in an Archive workspace from your agent. Ships the notebook-authoring skill -- page types, the block contract, versioned writes and 409 handling, table schemas, Mermaid diagrams, files and public links -- plus the archive MCP server connection, which can edit or delete content, send chat messages, publish public links, and change workspace access.",
+      "version": "0.2.1",
+      "source": "./nighthawk",
+      "category": "productivity",
+      "homepage": "https://archive.nighthawklabs.org",
+      "license": "Apache-2.0",
+      "tags": ["archive", "mcp", "authoring", "notebook", "writing"]
+    }
+  ]
+}
