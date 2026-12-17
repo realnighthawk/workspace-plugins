@@ -1,8 +1,8 @@
 # Nighthawk Archive plugins
 
-Public Claude Code plugin source for [Archive](https://archive.nighthawklabs.org).
-This repository contains the `nighthawk` plugin submitted to the Claude plugin
-directory.
+Public plugin sources for [Archive](https://archive.nighthawklabs.org).
+This repository contains the `nighthawk` plugin for Claude Code and the
+`chatgpt` Agent Plugins package for ChatGPT and compatible agents.
 
 ## Install
 
@@ -28,12 +28,18 @@ privacy, support and self-hosting details.
 .
 ├── .claude-plugin/marketplace.json   the nighthawk marketplace
 ├── LICENSE                           Apache-2.0
-└── nighthawk/                        the Claude Code plugin bundle
-    ├── .claude-plugin/plugin.json
-    ├── .claude-plugin/icon.png
-    ├── .mcp.json
-    ├── README.md
-    └── skills/notebook-authoring/
+├── nighthawk/                        the Claude Code plugin bundle
+│   ├── .claude-plugin/plugin.json
+│   ├── .claude-plugin/icon.png
+│   ├── .mcp.json
+│   ├── README.md
+│   ├── LICENSE
+│   └── skills/notebook-authoring/
+└── chatgpt/                          ChatGPT Agent Plugins package
+    ├── plugin.json
+    ├── mcp.json
+    ├── assets/logo.png
+    └── skills -> ../nighthawk/skills
 ```
 
 When submitting a plugin bundle to the Claude directory, use repository

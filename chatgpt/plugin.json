@@ -1,0 +1,94 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "archive",
+  "version": "0.1.3",
+  "description": "Read and write your Archive workspace: docs, notebooks, typed tables, dashboards, decks and canvases.",
+  "author": {
+    "name": "Nighthawk Labs",
+    "url": "https://archive.nighthawklabs.org"
+  },
+  "homepage": "https://archive.nighthawklabs.org",
+  "license": "Apache-2.0",
+  "keywords": [
+    "archive",
+    "notebook",
+    "tables",
+    "dashboards",
+    "writing"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "skills/notebook-authoring/SKILL.md",
+      "interface": {
+        "displayName": "Nighthawk Archive",
+        "shortDescription": "Docs, tables and dashboards",
+        "longDescription": "Archive is a workspace for documents, structured data and the views over them. Search and read your pages, write docs and notebooks, add records to typed tables, build dashboards, decks and canvases, and publish a page as a live public link. Every write is versioned, so a stale edit is rejected instead of overwriting someone else's change.",
+        "developerName": "Nighthawk Labs",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://archive.nighthawklabs.org",
+        "supportURL": "https://archive.nighthawklabs.org/support.html",
+        "logo": "./assets/logo.png",
+        "defaultPrompt": [
+          "What did I write in Archive about this last week?",
+          "Add these action items to my tasks table in Archive",
+          "Summarise the open rows in my Archive project table"
+        ],
+        "privacyPolicyURL": "https://archive.nighthawklabs.org/privacy.html",
+        "termsOfServiceURL": "https://archive.nighthawklabs.org/terms.html",
+        "composerIcon": "./assets/logo.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Find pages by content",
+              "prompt": "Search my Archive workspace for notes about onboarding.",
+              "tools_triggered": "workspace_list, workspace_search",
+              "expected_behavior": "Lists matching page and record titles from the chosen workspace."
+            },
+            {
+              "description": "Read a page",
+              "prompt": "Open the Roadmap page in Archive and summarise it.",
+              "tools_triggered": "workspace_search, workspace_read_page",
+              "expected_behavior": "Reads the page and summarises its blocks."
+            },
+            {
+              "description": "Create a doc",
+              "prompt": "Create an Archive doc called Meeting notes with these three bullets.",
+              "tools_triggered": "workspace_list_pages, workspace_create_page",
+              "expected_behavior": "Creates a Doc page and returns its id."
+            },
+            {
+              "description": "Add table records",
+              "prompt": "Add 'Design' and 'Review' as tasks in my Archive Tasks table, not done.",
+              "tools_triggered": "workspace_read_table, workspace_create_page",
+              "expected_behavior": "Creates two record pages in one batch under the table."
+            },
+            {
+              "description": "Aggregate a table",
+              "prompt": "In Archive, total the cost column of my Expenses table by region.",
+              "tools_triggered": "workspace_read_table",
+              "expected_behavior": "Returns per-region sums computed by the server."
+            }
+          ],
+          "negative": [
+            {
+              "description": "General knowledge question",
+              "prompt": "What is the capital of France?"
+            },
+            {
+              "description": "Other note apps",
+              "prompt": "Find my notes in Google Docs about onboarding."
+            },
+            {
+              "description": "Unrelated task",
+              "prompt": "Write a Python function that reverses a string."
+            }
+          ]
+        },
+        "commerce": false
+      }
+    }
+  }
+}
