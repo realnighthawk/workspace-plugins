@@ -16,14 +16,6 @@
     "notebook"
   ],
   "skills": "./skills/",
-  "userConfig": {
-    "mcp_url": {
-      "type": "string",
-      "title": "Archive MCP URL",
-      "description": "Archive cloud by default. For a self-hosted deployment, enter its HTTPS /mcp endpoint. Sign-in uses OAuth.",
-      "default": "https://archive-api.nighthawklabs.org/mcp"
-    }
-  },
   "icon": ".claude-plugin/icon.png",
   "documentationUrl": "https://archive.nighthawklabs.org/support.html",
   "supportUrl": "https://archive.nighthawklabs.org/support.html",

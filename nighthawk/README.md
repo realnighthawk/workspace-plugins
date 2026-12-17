@@ -15,10 +15,11 @@ marketplace and install `nighthawk`:
 /plugin install nighthawk@nighthawk
 ```
 
-When the plugin is enabled, it asks for **Archive MCP URL**. Leave the default
-to use Archive cloud. On first use, Claude Code discovers Archive's OAuth
-metadata and opens the browser to sign in with your Archive account. The plugin
-stores no token itself and reads no credential files.
+The plugin connects to Archive cloud at
+`https://archive-api.nighthawklabs.org/mcp`. On first use, Claude Code
+discovers Archive's OAuth metadata and opens the browser to sign in with your
+Archive account. The plugin stores no token itself and reads no credential
+files.
 
 ## What the Archive server can change
 
@@ -56,8 +57,7 @@ troubleshooting, data requests and contact details.
 
 ## Self-hosted deployments
 
-Set **Archive MCP URL** to your deployment's HTTPS `/mcp` endpoint, for example
-`https://api-ws.example.com/mcp`. Sign-in uses the same browser OAuth flow
-through your deployment's OIDC provider. For claude.ai, Desktop and Cowork, add
-your deployment as a custom connector with the same URL and client ID
-`https://<your-api>/oauth/workspace-client.json`.
+The published plugin bundle is fixed to Archive cloud. For a self-hosted
+deployment, add its HTTPS `/mcp` endpoint directly as a custom connector in
+Claude (or with `claude mcp add` in Claude Code) and use your deployment's
+OIDC sign-in and client ID `https://<your-api>/oauth/workspace-client.json`.
