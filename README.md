@@ -1,3 +1,5 @@
+<img src="nighthawk/.claude-plugin/icon.png" width="64" align="right" alt="Nighthawk Archive">
+
 # Nighthawk Archive plugins
 
 Public plugin sources for [Archive](https://archive.nighthawklabs.org).
@@ -30,7 +32,7 @@ privacy, support and self-hosting details.
 ├── LICENSE                           Apache-2.0
 ├── nighthawk/                        the Claude Code plugin bundle
 │   ├── .claude-plugin/plugin.json
-│   ├── .claude-plugin/icon.png
+│   ├── .claude-plugin/               plugin icon and manifest
 │   ├── .mcp.json
 │   ├── README.md
 │   ├── LICENSE
@@ -38,7 +40,7 @@ privacy, support and self-hosting details.
 └── chatgpt/                          ChatGPT Agent Plugins package
     ├── plugin.json
     ├── mcp.json
-    ├── assets/logo.png
+    ├── assets/                       logo
     └── skills -> ../nighthawk/skills
 ```
 

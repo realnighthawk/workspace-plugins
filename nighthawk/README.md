@@ -1,3 +1,5 @@
+<img src=".claude-plugin/icon.png" width="64" align="right" alt="Nighthawk Archive">
+
 # Nighthawk Archive
 
 Claude Code plugin for an [Archive](https://archive.nighthawklabs.org) workspace.

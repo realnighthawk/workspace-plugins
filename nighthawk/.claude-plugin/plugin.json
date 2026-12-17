@@ -8,6 +8,7 @@
     "url": "https://archive.nighthawklabs.org"
   },
   "homepage": "https://archive.nighthawklabs.org",
+  "repository": "https://github.com/realnighthawk/workspace-plugins",
   "license": "Apache-2.0",
   "keywords": [
     "archive",
