@@ -7,7 +7,7 @@ are unchanged on servers without compact reads; check the tool schema first.
 
 | Need | Tool and options (in addition to IDs) |
 |---|---|
-| Version for metadata edit | `workspace_read_page` with `{"select":"meta"}` |
+| Version and saved `shape` or `notebookShape` where available | `workspace_read_page` with `{"select":"meta"}` |
 | Find IDs and heading labels | `workspace_read_page` with `{"select":"outline"}` |
 | Locate untitled items or discover scoped patch operations | `workspace_read_page` with `{"select":"authoring"}` (20 items by default; supports `ids`, `section`, `offset`, `limit`) |
 | Verify one card, slide, panel, view or block | `workspace_read_page` with `{"ids":["i2"],"fields":["title"]}` (omit fields for the full item) |
@@ -28,6 +28,13 @@ Rows carry ID and title, and local rows also carry the **record** version.
 Use this version and record ID for a `setProperty` edit, never the table version.
 
 ## Atomic patches
+
+For exactly one `update`, `updateCard`, `updateSlide`, `updatePanel` or
+`updateView`, put `verify` beside `ops` on either patch tool. Request 1–20
+stored field names. Compare `item.id` and values; absent fields are omitted.
+Keep the returned `version`. See [example](composition.md#verify-a-correction).
+For other edits omit `verify`: read changed `ids` with `fields`, or check
+ordered siblings for moves and deletions. A version alone doesn't verify content.
 
 For 1–200 **existing local rows** in one table, read `workspace_read_table`
 with `ids` or a bounded filter. Use its table `version` and each record version:

@@ -17,7 +17,7 @@ In Claude Code, add this marketplace and install the plugin:
 
 Or install it from the Claude directory.
 
-The plugin ships the `notebook-authoring` skill and connects to the Archive MCP
+The plugin ships the `authoring` skill and five domain guides (travel, project, build, research and journal) and connects to the Archive MCP
 server over OAuth. Its tools can read and write workspaces, including creating
 and deleting content, sending workspace chat messages, publishing pages as
 public links, and changing workspace access. See
@@ -36,7 +36,7 @@ privacy, support and self-hosting details.
 │   ├── .mcp.json
 │   ├── README.md
 │   ├── LICENSE
-│   └── skills/notebook-authoring/
+│   └── skills/authoring/
 └── chatgpt/                          ChatGPT Agent Plugins package
     ├── plugin.json
     ├── mcp.json

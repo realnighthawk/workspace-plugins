@@ -1,8 +1,8 @@
 {
   "name": "nighthawk",
   "displayName": "Nighthawk Archive",
-  "description": "Read and write your Archive workspace from your agent. Ships the notebook-authoring skill and the Archive MCP server, whose tools can read content, edit or delete pages, blocks, records and files, send workspace chat messages, publish public links, and change workspace access. Sign-in uses Archive's own OAuth client.",
-  "version": "0.2.1",
+  "description": "Archive authoring plus travel, project, DIY, research and journal skills. The Archive MCP server can read content, edit or delete pages, blocks, records and files, send workspace chat messages, publish public links, and change workspace access. Sign-in uses Archive's own OAuth client.",
+  "version": "0.3.2",
   "author": {
     "name": "Nighthawk Labs",
     "url": "https://archive.nighthawklabs.org"

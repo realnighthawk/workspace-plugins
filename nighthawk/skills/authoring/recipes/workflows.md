@@ -11,9 +11,9 @@ create an empty structure when requested and explain how to populate it.
 | Which clusters lack coverage? | Clusters: environment, region, coverage, window, stage | Dashboard with production count, coverage breakdown, missing approvals and timeline | Unknown coverage is separate from explicit “no”; changing a filter never edits a classification |
 | Is a project on track? | Milestones and dated updates | Progress, blocked list, next deadlines, link to decision log | Count milestones once, not once per update; define completion |
 | What did we spend? | Transactions: amount, currency, category, day | Sum by category and date; one currency per chart | Reconcile signed amounts including refunds; do not sum mixed currencies |
-| What is next on a trip? | Bookings: departure, local zone, confirmation, cost | Timeline, countdown, itinerary Doc, map image | Confirm time zones and private reference handling |
+| What is next on a trip? | Confirmed stops and local times | `route` on a ready map image; for a trip notebook use `plan` with `register` first | Check stop order, offsets and private references |
 | Which evidence supports a claim? | Sources: citation, topic, review state and notes | Doc linking evidence, Canvas for competing hypotheses, review queue | Trace claims to originals; separate facts from hypotheses |
-| How is a system connected? | Component pages and dependency records | Mermaid overview, SVG for exact geometry, status pins for changing values | Verify IDs, edge direction, legend, empty states and label collisions |
+| How is a system connected? | Component pages and dependency records | `network` with Mermaid; for a linked guide start an `atlas` with it | Verify edge direction and trace links to components |
 | What needs a decision this week? | Existing project milestones, rollout records and project brief | Deck with a live exception count and a link to supporting detail | Verify the denominator, drill down during presentation and keep speaker notes private |
 
 ## Example: operating a rollout

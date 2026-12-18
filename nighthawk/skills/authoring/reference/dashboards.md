@@ -73,8 +73,9 @@ the deployment; examples below are suggestions, never assumed schema.
 - Sheets: confirm the range includes all relevant records. Check unique IDs,
   units, numeric types and missing cells before totaling values.
 
-When a provider isn't listed, direct the workspace owner to **Settings → Data
-sources → Add source**. Ask them to test the field mappings and save. Use
+When a provider isn't listed, use the owner-only [connection tools](tools.md#workspace_list_provider_connections)
+to check disabled sources and test mappings before saving. For credentials or
+if those tools are unavailable, use **Settings → Data sources**. Use
 `workspace_read_provider_sources` again to verify the source ID and schema.
 Private-network connections require deployment configuration.
 Don't request a token in chat, turn an embed into a data source, or put a

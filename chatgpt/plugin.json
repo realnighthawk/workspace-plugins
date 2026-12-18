@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "archive",
-  "version": "0.1.3",
-  "description": "Read and write your Archive workspace: docs, notebooks, typed tables, dashboards, decks and canvases.",
+  "version": "0.2.2",
+  "description": "Read and write your Archive workspace with skills for travel, projects, DIY, research and journals.",
   "author": {
     "name": "Nighthawk Labs",
     "url": "https://archive.nighthawklabs.org"
@@ -18,7 +18,7 @@
   ],
   "extensions": {
     "com.openai": {
-      "onboardingSkill": "skills/notebook-authoring/SKILL.md",
+      "onboardingSkill": "skills/authoring/SKILL.md",
       "interface": {
         "displayName": "Nighthawk Archive",
         "shortDescription": "Docs, tables and dashboards",

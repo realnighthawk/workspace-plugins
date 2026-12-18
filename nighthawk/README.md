@@ -3,7 +3,7 @@
 # Nighthawk Archive
 
 Claude Code plugin for an [Archive](https://archive.nighthawklabs.org) workspace.
-It includes the `notebook-authoring` skill and connects to the Archive MCP
+It includes the `authoring` skill and five domain guides (travel, project, build, research and journal) and connects to the Archive MCP
 server at `https://archive-api.nighthawklabs.org/mcp`. A self-hosted deployment
 can be configured with its own HTTPS `/mcp` URL.
 

@@ -5,14 +5,22 @@ authoring subset. Use the connected tool list to check availability.
 
 ## Orientation
 
+### `workspace_compose`
+
+The compose profile exposes only this tool. Supply `spaceId` on every call.
+Use `action:"shapes"` without page fields, then `action:"create"` with
+`title`, optional `parentId` and [definition](composition.md), no preset.
+Use `action:"read"` or `action:"patch"` with `pageId` as below. For search,
+uploads, tables or previews use the author or full profile.
+
 ### `workspace_list`
 
 List workspaces this account can access.
 
 ### `workspace_list_pages`
 
-List the notebook tree of Docs, Notebooks, Tables, Dashboards, Decks, Canvases, and File
-pages. Templates are hidden unless requested.
+List the notebook tree without templates or records. Use `includeArchived:true`
+for archived pages or `shapes:true` for the [composition catalog](composition.md).
 
 ### `workspace_search`
 
@@ -31,7 +39,8 @@ Required: `since`
 
 ### `workspace_read_page`
 
-Prefer `select:"meta"`, `select:"outline"`, `ids` or `section` to a full read.
+Prefer `select:"authoring"` for IDs and patch hints, `select:"meta"` for
+version, `select:"outline"` for headings, `ids` or `section` for content.
 Use `fields` to project item properties. See [operations](operations.md).
 
 Required: `pageId`
@@ -55,18 +64,52 @@ List available provider IDs and names. Pass `sourceId` to read a normalized
 DataSet. Prefer `select:"schema"` without fetching upstream rows, or request
 `fields`, `limit` or `aggregate`. External rows are read-only.
 
+### `workspace_list_provider_connections`
+
+Full profile, owner only. Pass `spaceId` to inspect versions, enabled state,
+health and configs. Deployment-managed sources are read-only.
+
+### `workspace_manage_provider_connection`
+
+Full profile, owner only. Test a public HTTPS feed without saving. Omit
+`version` for new sources; `auth` defaults to `none`. Choose `format` from
+`json`, `csv`, `github`, `sheets`, `jira`, `grafana` or `prometheus`. Map
+each key in `fields` to `shorttext`, `status`, `number`, `checkbox`, `date`,
+`datetime` or `tag`.
+
+```json
+{"spaceId":"personal","action":"test","config":{"id":"orders","name":"Orders","format":"json","url":"https://data.example.org/orders","titlePath":"order","fields":{"amount":"number"},"cacheSeconds":60}}
+```
+
+Check `rows` and `emptyFields`, then use `save` to share mapped fields with
+workspace members. For edits, copy the complete listed config and pass its
+current `version` alongside `config`. Zero or omitted `historyMinutes` clears history.
+Keep authentication settings intact. Enter or rotate credentials only in
+Settings → Data sources. Never put secrets in URLs, queries or tool arguments.
+For `enable`, `disable` or `remove`, send `spaceId`, `action`, `version` and
+`config:{"id":"orders"}`. Disable is reversible; removal deletes credentials
+and history. On conflict, list again and reconcile before retrying.
+
 ## Writing pages
 
 ### `workspace_create_page`
 
-Create a page. For multiple records in one table use [batch creation](tables-and-views.md#batch-record-creation).
+Prefer `preset:"shape"` for a matching [page or notebook](composition.md).
+Pass `title`, optional `parentId` and `definition`, without `mode` or `blocks`.
+
+For Docs, use blank-line-separated `text` or [blocks](blocks.md), never both.
+For tables, `typeId` reuses a schema and `definition.views` sets views.
+For `spatial`, pair `mode` with `definition`: dashboard uses `panels` with
+`tableId` or `sourceId`, deck uses `slides`, canvas uses `cards`. Archive
+can assign item IDs and layout. For `record`, use the table as `parentId`
+with `title` and `properties` or [batch creation](tables-and-views.md#batch-record-creation).
 
 Required: `preset`
 
 ### `workspace_patch_page`
 
 Edit only the relevant blocks, layout items, metadata or record fields.
-See [operations](operations.md) for item operations and whole-value replacements.
+See [operations](operations.md) for single-update `verify` and batch checks.
 
 Required: `pageId`, `version`, `ops`
 
@@ -104,7 +147,7 @@ Required: `tableId`, `fields`
 
 ### `workspace_change_table_field`
 
-Rename, retype, or remove one table field transactionally. Retypes and
+Use `rename` with `to`, `retype` with `format`, or `remove`. Retypes and
 removals clear that field's values.
 
 Required: `tableId`, `action`, `field`
@@ -118,8 +161,8 @@ that can be added to any notebook.
 
 ### `workspace_create_page_from_template`
 
-Create one page in a notebook from a built-in or workspace page template. The
-source template is not modified.
+Copy a `templateId` from `workspace_list_page_templates` into the notebook
+identified by `parentId`.
 
 Required: `templateId`, `parentId`
 
@@ -147,7 +190,8 @@ image) or `asset` (staged stdio image). Maximum 8 MiB.
 
 ### `workspace_download_attachment`
 
-Download a page file as a binary MCP resource.
+Download a page file as a binary MCP resource. Use `file.id` as `attachmentId`
+for downloads and previews.
 
 Required: `attachmentId`
 
@@ -241,8 +285,8 @@ Required: `accountId`
 
 ### `workspace_create_invite`
 
-Create a one-use invitation and return its private code. Owner access
-required.
+Create a one-use `editor` or `viewer` invitation and return its private code.
+Set `moderated:true` to require owner approval after redemption. Owner access required.
 
 Required: `role`
 

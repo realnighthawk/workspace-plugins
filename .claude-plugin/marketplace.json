@@ -6,13 +6,13 @@
   },
   "owner": {
     "name": "Nighthawk Labs",
-    "url": "https://github.com/realnighthawk/workspace-plugins"
+    "url": "https://github.com/realnighthawk/workspace"
   },
   "plugins": [
     {
       "name": "nighthawk",
-      "description": "Work in an Archive workspace from your agent. Ships the notebook-authoring skill -- page types, the block contract, versioned writes and 409 handling, table schemas, Mermaid diagrams, files and public links -- plus the archive MCP server connection, which can edit or delete content, send chat messages, publish public links, and change workspace access.",
-      "version": "0.2.1",
+      "description": "Archive authoring plus travel, project, DIY, research and journal skills. The Archive MCP server can edit or delete content, send chat messages, publish public links, and change workspace access.",
+      "version": "0.3.2",
       "source": "./nighthawk",
       "category": "productivity",
       "homepage": "https://archive.nighthawklabs.org",
