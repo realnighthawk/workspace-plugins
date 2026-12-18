@@ -6,8 +6,9 @@ license: Apache-2.0
 
 # Archive authoring
 
-Reuse real sources and IDs. Pass `spaceId` throughout. If available, use
-`workspace_list` to find it and `workspace_search` to avoid duplicates.
+Reuse sources and IDs. Deep-link each item to its verified original when
+available. Prefer live views over copies. Pass `spaceId` throughout.
+Use `workspace_list` and `workspace_search` when available.
 
 1. **Create shape-first.** See [task map](reference/composition.md). Storyboard →
    `frames`, practice → `prompts`, seating → `placement`. Prefer one page

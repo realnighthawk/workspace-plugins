@@ -5,6 +5,16 @@ notebook. For a new multi-page task, choose the entry experience first.
 Use plain Docs for prose, Tables for editable records, ordinary Dashboards
 for mixed live metrics and Files for exact artwork.
 
+## Keep the original within reach
+
+Use the source system for detail and actions. Link the specific issue, filing,
+booking, place or document beside the item it explains. Reuse an existing
+URL field, or add a labelled link in the record body. Use `pagelink` for
+Archive pages. Prefer a linked view of changing data to a second table.
+Label directions, background references and primary evidence distinctly.
+Don't guess URLs or copy signed links, credentials or private material into
+a wider audience. Check saved targets and report access limits separately.
+
 ## Adopt existing content
 
 Check `select:"authoring"` for `adopt`. For a matching existing page use
