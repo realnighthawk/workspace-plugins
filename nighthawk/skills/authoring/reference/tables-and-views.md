@@ -62,7 +62,7 @@ For edits, read the record version and use `setProperty` or `clearProperty`.
   are fields; `prod` and `no` are values. Page tags organize pages, not rows.
 - Saved filters combine with AND. `is` matches a whole value or array member;
   `contains` matches substrings. Other ops: `is_not`, `gt`, `lt`, `is_empty`,
-  `is_not_empty`. Omit a rule for All. `is` with an empty value means missing.
+  `is_not_empty`, `is_any` (`values` list). Omit a rule for All. An empty value means missing.
 - For personal inspection use viewer filters; never edit cells or overwrite a
   shared view to answer a temporary question. Use `insertView` or `updateView`
   for requested saved views. See [operations](operations.md).

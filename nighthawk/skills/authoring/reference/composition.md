@@ -128,7 +128,7 @@ substitute real IDs, and confirm `viewId` belongs to that table.
 ```
 
 Keep each column meaningful when stacked. Put wide tables on their own row.
-Use an inline table for small static comparisons, not operational records.
+Write new tabular data as a `table` block; it is stored as a table and linked.
 Use a pagelink for the source or next step. A table cell is plain text.
 
 ## Quality gate

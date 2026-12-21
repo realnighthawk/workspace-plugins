@@ -23,7 +23,7 @@ Every block carries `id` and `kind`. The rest apply per kind.
 | `pageId` | `pagelink` | Target page. Survives moves and renames, and appears in the target's backlinks. |
 | `tableId`, `viewId` | `view` | Required table page ID and optional saved view ID. Never send `definitionId`. |
 | `panel` | `view` | Instead of top-level table/view IDs, embed a read-only [panel](dashboards.md), e.g. `{"kind":"view","id":"stage","panel":{"tableId":"<id>","group":"stage"}}`. |
-| `table` | `table` | Inline table cell data. |
+| `table` | `table` | Rows `[{"cells":[...],"header":true}]`. Saved as a table page in the notebook and linked here as a `view`; column 1 is the record title. |
 | `columnWidth` | `column` | Relative width; siblings adjust proportionally. |
 | `width` | media kinds | Display width. |
 
