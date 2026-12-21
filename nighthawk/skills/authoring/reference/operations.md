@@ -27,24 +27,6 @@ case-insensitive string matches (including array members), AND across keys.
 Rows carry ID and title, and local rows also carry the **record** version.
 Use this version and record ID for a `setProperty` edit, never the table version.
 
-## Notebook covers and icons
-
-For a custom cover, reuse a ready image File in the same workspace. Use its
-**page ID**, not the attachment ID or a URL. Choose an image that crops well
-both as a portrait thumbnail and a wide header. Otherwise keep the built-in art.
-
-Use `workspace_patch_page` or `workspace_compose` with `action:"patch"`
-and the notebook's current version.
-Include only requested fields in `ops`, for example:
-
-```json
-[{"op":"setMeta","emoji":"📅","coverFileId":"<image-file-page-id>"}]
-```
-
-Use `emoji` for a cross-client symbol; `icon` takes an object or null, never a
-string. To restore automatic art, set `coverFileId` to `""` without deleting
-the File. Read back the notebook to verify the changed fields.
-
 ## Atomic patches
 
 For exactly one `update`, `updateCard`, `updateSlide`, `updatePanel` or
@@ -88,7 +70,21 @@ are replaced as a unit. Read the item before changing its filters or panel.
 
 Blocks use plain `insert` (`block`), `update`, `move`, `delete`. Insert/move
 also accept `parentId`. Moves carry the subtree. Delete cascades unless
-`children:"promote"`. `setMeta` is partial. `setProperty` takes `field` and
+`children:"promote"`. `setMeta` is partial. Set `icon` to an object such as
+`{"name":"book"}` (nonempty string fields: name, emoji, file, color), or
+`null` to clear it. Never send a bare icon string. A `name` is a shared icon
+name such as `book`, `compass`, `calendar-days`, `plane` or `layers`; Archive
+rejects any other name and lists the allowed ones. A name replaces the page's
+own emoji in every client.
+
+For notebook and page covers, call `workspace_list_pages` without `shapes`.
+Choose a `preset:"file"` page in the same workspace with a ready image.
+Use its **top-level `id`** in `{"op":"setMeta","coverFileId":"<File page id>"}`.
+The nested `file.id` is for attachment previews, not covers. Clear with
+`coverFileId:""` to restore the built-in art (the File stays). Pick an image that
+crops well as a portrait thumbnail and a wide header. Reread to verify.
+
+`setProperty` takes `field` and
 `value`; `clearProperty` takes `field`.
 
 `setDefinition`, `replaceBlocks`, `setProperties`, `workspace_set_page_tags`

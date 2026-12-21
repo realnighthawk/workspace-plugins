@@ -22,6 +22,11 @@ yesterday's history.
 {"spaceId":"<space>","tableId":"<table>","fields":{"stage":"status","due":"date","done":"checkbox","labels":"tag"},"presentation":{"order":["stage","due","done","labels"],"options":{"stage":["Ready","Blocked","Done"]}}}
 ```
 
+Optional `presentation.units` names a number field's currency or unit
+(`{"cost":"JPY"}`, `{"distance":"km"}`). Optional `presentation.icons` maps
+options to shared icon names: `{"category":{"Food":"food","Rail":"transit"}}`.
+Archive rejects an unknown name; the page icon names in [operations](operations.md) apply here too.
+
 For an existing table, inspect `workspace_read_table` with `pageId` and
 `select:"schema"` before inserting. A schema **replacement** needs a full read:
 preserve the complete field map, presentation and relation targets. Never remove

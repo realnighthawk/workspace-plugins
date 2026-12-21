@@ -7,6 +7,19 @@ It includes the `authoring` skill and five domain guides (travel, project, build
 server at `https://archive-api.nighthawklabs.org/mcp`. A self-hosted deployment
 can be configured with its own HTTPS `/mcp` URL.
 
+## Domain skills
+
+Use the relevant guide with the shared authoring contract. The examples
+below double as review prompts for a disposable workspace.
+
+| Skill | Example request | Check |
+|---|---|---|
+| `travel` | Move the ferry on my Archive layover itinerary 20 minutes later. | Existing map keeps its pins; check the next transfer and flight buffer. |
+| `project` | Give my Archive project a demo walkthrough. | Reach the frames from the overview without duplicating issues. |
+| `build` | Update my Archive bed plans for a wider mattress. | Trace affected cuts and joints, keeping matching diagram pins. |
+| `research` | Compare platform permissions in Archive. | Trace a claim to a versioned source; preserve unknowns. |
+| `journal` | Make a year in review from my Archive diary. | Link highlights to originals; prose alone needs no invented metrics. |
+
 ## Install
 
 Install the plugin from the Claude directory, or in Claude Code add the
