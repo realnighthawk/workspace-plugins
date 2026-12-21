@@ -77,6 +77,8 @@ name such as `book`, `compass`, `calendar-days`, `plane` or `layers`; Archive
 rejects any other name and lists the allowed ones. A name replaces the page's
 own emoji in every client.
 
+Archive draws each notebook's cover and child list itself: keep existing covers
+and icons unless asked, and never repeat a header or page list in the body.
 For notebook and page covers, call `workspace_list_pages` without `shapes`.
 Choose a `preset:"file"` page in the same workspace with a ready image.
 Use its **top-level `id`** in `{"op":"setMeta","coverFileId":"<File page id>"}`.

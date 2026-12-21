@@ -10,7 +10,7 @@ Reuse sources and IDs. Link verified originals. Prefer live views.
 Pass `spaceId`. Use `workspace_list` and `workspace_search` when available.
 
 **Media:** File page top-level `id` → `coverFileId` and slide/Canvas `imageFileId`;
-`file.id` → previews/downloads. `icon`: object or `null`, never a string, with a shared icon name.
+`file.id` → previews/downloads. `icon`: object or `null`.
 
 1. **Create shape-first.** See [task map](reference/composition.md). Storyboard →
    `frames`, practice → `prompts`, seating → `placement`. Prefer one page
@@ -32,10 +32,6 @@ Pass `spaceId`. Use `workspace_list` and `workspace_search` when available.
 5. For `workspace_read_table` or `workspace_read_provider_sources` start with
    `select:"schema"`. Use `aggregate` for totals, never a sample. Batch new
    rows with `preset:"record"`, table `parentId` and `records:[{title,properties},…]`.
-
-Notebooks: short titles; Archive supplies covers and child navigation. Keep
-existing covers and icons unless asked. Set them through `setMeta`, never by
-repeating a header or page list in the body.
 
 Load as needed: [reads and edits](reference/operations.md),
 [blocks](reference/blocks.md),
