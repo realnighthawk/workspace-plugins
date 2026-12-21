@@ -4,6 +4,8 @@ Choose by what the reader will do. Prefer one reusable page in an existing
 notebook. For a new multi-page task, choose the entry experience first.
 Use plain Docs for prose, Tables for editable records, ordinary Dashboards
 for mixed live metrics and Files for exact artwork.
+Put what people browse in Docs or spatial pages. Embed views of backing
+tables there; standalone tables, records and files stay out of normal navigation.
 
 ## Keep the original within reach
 

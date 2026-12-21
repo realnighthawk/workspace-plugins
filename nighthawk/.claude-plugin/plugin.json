@@ -2,7 +2,7 @@
   "name": "nighthawk",
   "displayName": "Nighthawk Archive",
   "description": "Archive authoring plus travel, project, DIY, research and journal skills. The Archive MCP server can read content, edit or delete pages, blocks, records and files, send workspace chat messages, publish public links, and change workspace access. Sign-in uses Archive's own OAuth client.",
-  "version": "0.3.4",
+  "version": "0.3.5",
   "author": {
     "name": "Nighthawk Labs",
     "url": "https://archive.nighthawklabs.org"

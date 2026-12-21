@@ -1,6 +1,6 @@
 ---
 name: authoring
-description: Use Archive workspace_* tools for storyboards, quizzes, routes, seating plans, Docs, Notebooks, Tables, records, Dashboards, data sources, Decks, Canvases, charts, SVG, files, publishing or write conflicts.
+description: Use Archive workspace_* tools for storyboards, quizzes, routes, seating plans, Docs, Notebooks, notebook covers and icons, Tables, records, Dashboards, data sources, Decks, Canvases, charts, SVG, files, publishing or write conflicts.
 license: Apache-2.0
 ---
 
@@ -32,6 +32,11 @@ Use `workspace_list` and `workspace_search` when available.
 5. For `workspace_read_table` or `workspace_read_provider_sources` start with
    `select:"schema"`. Use `aggregate` for totals, never a sample. Batch new
    rows with `preset:"record"`, table `parentId` and `records:[{title,properties},…]`.
+
+Give notebooks short titles. Archive supplies artwork and child navigation.
+Preserve existing art and icons unless asked to change them. Set [custom covers
+and icons](reference/operations.md#notebook-covers-and-icons) through metadata;
+avoid duplicating the header or page list in the body.
 
 Load only what the task needs: [reads and edits](reference/operations.md),
 [blocks](reference/blocks.md),

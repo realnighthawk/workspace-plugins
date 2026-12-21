@@ -27,6 +27,24 @@ case-insensitive string matches (including array members), AND across keys.
 Rows carry ID and title, and local rows also carry the **record** version.
 Use this version and record ID for a `setProperty` edit, never the table version.
 
+## Notebook covers and icons
+
+For a custom cover, reuse a ready image File in the same workspace. Use its
+**page ID**, not the attachment ID or a URL. Choose an image that crops well
+both as a portrait thumbnail and a wide header. Otherwise keep the built-in art.
+
+Use `workspace_patch_page` or `workspace_compose` with `action:"patch"`
+and the notebook's current version.
+Include only requested fields in `ops`, for example:
+
+```json
+[{"op":"setMeta","emoji":"📅","coverFileId":"<image-file-page-id>"}]
+```
+
+Use `emoji` for a cross-client symbol; `icon` takes an object or null, never a
+string. To restore automatic art, set `coverFileId` to `""` without deleting
+the File. Read back the notebook to verify the changed fields.
+
 ## Atomic patches
 
 For exactly one `update`, `updateCard`, `updateSlide`, `updatePanel` or
