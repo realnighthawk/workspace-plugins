@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "archive",
-  "version": "0.2.7",
-  "description": "Read and write your Archive workspace with skills for travel, projects, DIY, research and journals.",
+  "version": "0.2.9",
+  "description": "Read and write your Archive workspace with skills for travel, projects, DIY, research, journals and operations.",
   "author": {
     "name": "Nighthawk Labs",
     "url": "https://archive.nighthawklabs.org"

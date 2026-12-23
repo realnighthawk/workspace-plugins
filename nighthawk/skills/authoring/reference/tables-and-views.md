@@ -5,34 +5,43 @@ repeat imports. Look up the existing row before creating a duplicate. For a
 trend, store one observation per timestamp; today's state cannot reconstruct
 yesterday's history.
 
-## Create the table, then define its schema
+## Create a table in one call, layer by layer
 
-`workspace_create_page` example (add `parentId` inside a notebook):
-
-```json
-{"spaceId":"<space>","preset":"table","title":"Work items","definition":{"defaultViewId":"open","views":[
-  {"id":"open","name":"Open","layout":"table","fields":["stage","due","done"],"filters":[{"field":"done","op":"is_not","value":"true"}],"sorts":[{"field":"due","direction":"asc"}]},
-  {"id":"stages","name":"By stage","layout":"chart","chartKind":"bar","group":"stage","aggregate":"count"}
-]}}
-```
-
-`workspace_update_table_schema` for that **new** table:
+Send everything with `workspace_create_page` (add `parentId` inside a
+notebook). Archive checks the layers in order and an error names the first
+that failed: **values** (`schema.fields`), **components**
+(`schema.presentation`), **frame** (`definition` views), then each record.
 
 ```json
-{"spaceId":"<space>","tableId":"<table>","fields":{"stage":"status","due":"date","done":"checkbox","labels":"tag"},"presentation":{"order":["stage","due","done","labels"],"options":{"stage":["Ready","Blocked","Done"]}}}
+{"spaceId":"<space>","preset":"table","title":"Work items",
+ "schema":{"fields":{"stage":"status","why":"longtext","due":"date","done":"checkbox"},
+  "presentation":{"options":{"stage":["Ready","Blocked","Done"]},
+   "conditions":{"stage":{"Ready":"planned","Blocked":"failed","Done":"done"}},"notes":{"stage":"why"}}},
+ "definition":{"defaultViewId":"open","views":[
+  {"id":"open","name":"Open","layout":"table","fields":["stage","due"],"filters":[{"field":"done","op":"is_not","value":"true"}],"sorts":[{"field":"due","direction":"asc"}]},
+  {"id":"stages","name":"By stage","layout":"chart","chartKind":"bar","group":"stage"}]},
+ "records":[{"title":"Review","properties":{"stage":"Blocked","why":"Waiting on access","due":"2027-01-08"}}]}
 ```
 
-Optional `presentation.units` names a number field's currency or unit
-(`{"cost":"JPY"}`, `{"distance":"km"}`). Optional `presentation.icons` maps
-options to shared icon names: `{"category":{"Food":"food","Rail":"transit"}}`.
-Archive rejects an unknown name; the page icon names in [operations](operations.md) apply here too.
+`notes` names the text field that explains a status; tables show it when the
+reader points at the cell, records show it beside the status. Optional
+`presentation.units` names a number's currency or unit (`{"cost":"JPY"}`);
+`presentation.icons` maps options to shared icon names. Readers filter and
+sort with chips above the rows; a view's own `filters` and `sorts` are what
+everyone starts from.
+
+Choose types for the reader: only `status` and `tag` fields get value
+checklists, coloured cells and board columns. Colour comes from
+[conditions](presentation.md#status-conditions), never label words. See
+[presentation](presentation.md) for `table` block inference and charts.
 
 For an existing table, inspect `workspace_read_table` with `pageId` and
 `select:"schema"` before inserting. A schema **replacement** needs a full read:
-preserve the complete field map, presentation and relation targets. Never remove
-or retype fields just to change their display. Either operation clears values.
+preserve the complete field map, presentation and relation targets. Retyping
+or removing a field clears its values. To convert a text column with data to
+`status`, follow [retype a column](presentation.md#retype-a-column-that-already-has-values).
 
-## Batch record creation
+## Add records to an existing table
 
 Use one `workspace_create_page` call per table for up to 200 **supplied** rows:
 
@@ -66,8 +75,10 @@ For edits, read the record version and use `setProperty` or `clearProperty`.
 - For personal inspection use viewer filters; never edit cells or overwrite a
   shared view to answer a temporary question. Use `insertView` or `updateView`
   for requested saved views. See [operations](operations.md).
-- Web layouts: `table`, `list`, `gallery`, `board` (`group`), `calendar`
+- Web layouts: `table` (`group` bands rows under each value), `list`, `gallery`, `board` (`group`), `calendar`
   (`dateField`), `chart` (`group`, `chartKind`: bar, line, donut, heatmap;
-  `aggregate`: count, sum, avg, min, max; `measure` for non-count). A Doc
-  plain `view` block shows up to 50 linked rows. Use `view` with `panel` to
-  embed a chart. Always calculate against the full filtered set, not the preview.
+  `aggregate`: count, sum, avg, min, max; `measure` for non-count). Add one
+  with `{"op":"insertView","view":{…}}` on the table page. A Doc `view` block
+  pins one saved view (`viewId`) with its filter chips and shows up to 50
+  rows. Use `view` with `panel` to embed a metric or chart. Always calculate
+  against the full filtered set, not the preview.

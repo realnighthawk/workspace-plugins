@@ -22,8 +22,8 @@ real IDs and fields. No dimensions, styles or repeated source IDs are necessary.
 Use a definition-level `tableId` or `sourceId` as the default for new panels.
 Archive resolves it on write. Individual explicit sources override the default.
 `group` implies bars, `viewId` implies a table, and an otherwise untyped data
-panel counts records. Specify `kind` to override. Optional `size` hints are
-`small`, `medium`, `large`, `full`. Use short IDs for items you will revisit;
+panel counts records. Specify `kind` to override. Archive sizes and places
+panels from their kind and content; never send `span`, `rows` or `size`. Use short IDs for items you will revisit;
 otherwise discover generated IDs via `select:"outline"`. Prefer `updatePanel`
 over resending a definition. See [operations](operations.md).
 
@@ -92,12 +92,12 @@ items, not the `open` view.
 {
   "spaceId":"<space>","parentId":"<notebook>","preset":"spatial","mode":"dashboard","title":"Work queue",
   "definition":{"refreshSeconds":30,"panels":[
-    {"id":"total","kind":"metric","title":"Work items","tableId":"<table>","span":3,"rows":1},
-    {"id":"blocked","kind":"metric","title":"Blocked","tableId":"<table>","filters":[{"field":"stage","op":"is","value":"Blocked"}],"span":3,"rows":1},
-    {"id":"done","kind":"progress","title":"Completion","tableId":"<table>","field":"done","value":"true","span":6,"rows":1},
-    {"id":"stage","kind":"bar","title":"By stage","tableId":"<table>","group":"stage","span":5,"rows":2},
-    {"id":"deadline","kind":"timeline","title":"Open by due date","tableId":"<table>","viewId":"open","field":"due","span":7,"rows":2},
-    {"id":"queue","kind":"table","title":"Open items","tableId":"<table>","viewId":"open","action":"done","span":12,"rows":2}
+    {"id":"total","kind":"metric","title":"Work items","tableId":"<table>"},
+    {"id":"blocked","kind":"metric","title":"Blocked","tableId":"<table>","filters":[{"field":"stage","op":"is","value":"Blocked"}]},
+    {"id":"done","kind":"progress","title":"Completion","tableId":"<table>","field":"done","value":"true"},
+    {"id":"stage","kind":"bar","title":"By stage","tableId":"<table>","group":"stage"},
+    {"id":"deadline","kind":"timeline","title":"Open by due date","tableId":"<table>","viewId":"open","field":"due"},
+    {"id":"queue","kind":"table","title":"Open items","tableId":"<table>","viewId":"open","action":"done"}
   ]}
 }
 ```
@@ -112,7 +112,7 @@ items, not the `open` view.
 | Parts of a whole | `donut` | One mutually exclusive `group`, few categories, positive total, no negative amounts. |
 | Trend | `line`, `sparkline` | Chronologically sortable `group` such as ISO day; specify aggregation and units. Use recorded observations only. |
 | Concentration | `heatmap` | `group` and aggregate. Include numbers; never rely on hue alone. |
-| Which items need attention? | `matrix`, `timeline` | `field` status/checkbox for matrix, date/datetime for timeline. |
+| Which items need attention? | `matrix`, `timeline` | `field` status/checkbox for matrix, date/datetime for timeline. Status values render as pills coloured by [condition](presentation.md#status-conditions); charts don't colour by status. |
 | Inspect or act | `table` | `viewId` controls columns. `action` names **one** checkbox or option-backed status for editors. Omit for monitoring. |
 | Where? | `map` | Workspace `imageFileId`, `field` and `pins:[{"recordId":"…","x":25,"y":60}]` in percent from top left. Use stable record IDs. |
 | How are parts connected? | `diagram` | Mermaid in `text`. With a source interpolate `{{count}}` or `{{value}}` into a quoted label. |
@@ -121,10 +121,9 @@ items, not the `open` view.
 
 ## Composition and safety
 
-- Use stable, unique panel IDs. Budget 12 columns per row, `span` 1–12,
-  `rows` 1–4. Aim for 3–7 panels, five row units or fewer, 48 panels maximum.
-  Use 3–4 columns for a metric, 5–7 for a chart and 8–12 for a table. Put
-  exceptions first in reading order; mobile stacks panels. Avoid filler.
+- Use stable, unique panel IDs. Aim for 3–7 panels, 48 maximum. Put
+  exceptions first in reading order; Archive sizes panels and stacks them on
+  mobile. Avoid filler.
 - Name the source of each metric. A selection, drill-down or refresh is not
   an edit. `action` directly changes a record; it is never a workflow approval,
   remote API call or access grant. Prefer a link to the full procedure for

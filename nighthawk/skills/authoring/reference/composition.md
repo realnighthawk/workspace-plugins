@@ -120,19 +120,23 @@ substitute real IDs, and confirm `viewId` belongs to that table.
 ```json
 [
   {"kind":"row","id":"review"},
-  {"kind":"column","id":"context","parentId":"review","columnWidth":1},
+  {"kind":"column","id":"context","parentId":"review"},
   {"kind":"paragraph","id":"instructions","parentId":"context","text":"Review blocked items before the next window."},
-  {"kind":"column","id":"queue","parentId":"review","columnWidth":2},
+  {"kind":"column","id":"queue","parentId":"review"},
   {"kind":"view","id":"exceptions","parentId":"queue","tableId":"<table-page-id>","viewId":"blocked"}
 ]
 ```
 
 Keep each column meaningful when stacked. Put wide tables on their own row.
-Write new tabular data as a `table` block; it is stored as a table and linked.
+A `table` block is stored as a linked table with inferred types. Use it for
+reference grids. For records a reader will filter, group or chart, create a
+typed table ([presentation](presentation.md#filters)) and embed its view.
 Use a pagelink for the source or next step. A table cell is plain text.
 
 ## Quality gate
 
+- Complete the [presentation checklist](presentation.md#checklist): icons,
+  descriptions, typed fields, views and panels.
 - Read the saved version. Compare title, parent, child order, IDs and preserved
   fields against the pre-edit read. On conflict, reconcile against the new read.
 - Open referenced tables, records, views and files with the audience's access

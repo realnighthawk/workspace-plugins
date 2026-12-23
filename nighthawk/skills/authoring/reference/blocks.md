@@ -15,7 +15,7 @@ Every block carries `id` and `kind`. The rest apply per kind.
 | `text` | text-bearing kinds | The content. For `diagram`, this is Mermaid source. For `equation`, LaTeX. |
 | `parentId` | all | Parent block's `id`. Omit for a top-level block. |
 | `bold`, `italic` | text-bearing kinds | Whole-block emphasis. |
-| `marks` | text-bearing kinds | Inline ranges — partial bold, links, colour, mentions. |
+| `marks` | text-bearing kinds | Inline ranges — partial bold, links, mentions, `highlight` (no value; Archive picks the colour). |
 | `checked` | `checkbox` | Done state. |
 | `language` | `code` | Syntax highlighting hint, e.g. `go`, `ts`. |
 | `attachmentId` | `file` | An uploaded attachment. |
@@ -24,7 +24,6 @@ Every block carries `id` and `kind`. The rest apply per kind.
 | `tableId`, `viewId` | `view` | Required table page ID and optional saved view ID. Never send `definitionId`. |
 | `panel` | `view` | Instead of top-level table/view IDs, embed a read-only [panel](dashboards.md), e.g. `{"kind":"view","id":"stage","panel":{"tableId":"<id>","group":"stage"}}`. |
 | `table` | `table` | Rows `[{"cells":[...],"header":true}]`. Saved as a table page in the notebook and linked here as a `view`; column 1 is the record title. |
-| `columnWidth` | `column` | Relative width; siblings adjust proportionally. |
 | `width` | media kinds | Display width. |
 
 ## Kinds

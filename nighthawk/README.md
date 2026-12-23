@@ -3,7 +3,7 @@
 # Nighthawk Archive
 
 Claude Code plugin for an [Archive](https://archive.nighthawklabs.org) workspace.
-It includes the `authoring` skill and five domain guides (travel, project, build, research and journal) and connects to the Archive MCP
+It includes the `authoring` skill and six domain guides (travel, project, build, research, journal and operations) and connects to the Archive MCP
 server at `https://archive-api.nighthawklabs.org/mcp`. A self-hosted deployment
 can be configured with its own HTTPS `/mcp` URL.
 
@@ -19,6 +19,7 @@ below double as review prompts for a disposable workspace.
 | `build` | Update my Archive bed plans for a wider mattress. | Trace affected cuts and joints, keeping matching diagram pins. |
 | `research` | Compare platform permissions in Archive. | Trace a claim to a versioned source; preserve unknowns. |
 | `journal` | Make a year in review from my Archive diary. | Link highlights to originals; prose alone needs no invented metrics. |
+| `operations` | Show which clusters in my Archive rollout are blocked. | Filters by phase and state edit no record; the blocked count matches its drill-down. |
 
 ## Install
 
