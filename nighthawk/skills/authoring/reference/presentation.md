@@ -114,6 +114,11 @@ State what numbers mean once, on the table, never per chart:
   recedes) and it wins over a direction. Options without a condition keep the
   series colour, so leave the one you want to stand out without a condition.
 
+A metric compares with other records through `baseline`:
+`{"kind":"metric","field":"Req/h","aggregate":"sum","where":{"name":"Now"},"baseline":{"where":{"name":"Before"}},"calculation":"ratio"}`
+shows the panel's value and "5.6× vs Before, 78". Values spanning 100× or more
+switch to a log scale on their own.
+
 Archive sizes every chart and list from its content, so nothing scrolls inside
 a panel; slides and cards show the leading rows and "+N more".
 
