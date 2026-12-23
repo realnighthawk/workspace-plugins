@@ -2,6 +2,7 @@
 
 Choose by what must remain editable. Relationships → Mermaid. Freehand
 annotations → Excalidraw. Movable notes → Canvas. Exact geometry → SVG.
+Numbers → a [table chart or panel](presentation.md#charts), never a drawn SVG chart.
 Guided sequence → Deck. Values that must stay current → Dashboard.
 
 ## Canvas

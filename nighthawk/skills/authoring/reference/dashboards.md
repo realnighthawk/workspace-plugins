@@ -36,6 +36,8 @@ Read the outline and edit expanded IDs as usual. For sampled history use a
 listed `history.<id>` with `dateField:"timestamp"` and `field:"records"` or
 `"sum_<numericField>"`. Never substitute a stale result for current data.
 
+Intervals, directions and category order come from the table ([charts](presentation.md#charts)).
+
 Metric: `{"calculation":"percent","field":"used","compareField":"capacity","threshold":{"op":"gt","value":70,"label":"Above target"}}`.
 `percent`, `ratio` and `difference` compare sums over rows containing both
 numbers. No pairs or a zero denominator gives no result. Metric and progress
@@ -108,10 +110,10 @@ items, not the `open` view.
 |---|---|---|
 | How many / how much? | `metric` | `aggregate` defaults to `count`. `sum`, `avg`, `min`, `max` require numeric `field`. Missing numbers are excluded, zero counts. |
 | How far along? | `progress` | `field` checkbox or status, `value` matching the completed state. Show numerator and denominator. |
-| Compare groups | `bar` | `group` and same aggregation rules as metric. Tags may count a row in several groups. |
-| Parts of a whole | `donut` | One mutually exclusive `group`, few categories, positive total, no negative amounts. |
-| Trend | `line`, `sparkline` | Chronologically sortable `group` such as ISO day; specify aggregation and units. Use recorded observations only. |
-| Concentration | `heatmap` | `group` and aggregate. Include numbers; never rely on hue alone. |
+| Compare groups | `bar` | `group`; to aggregate numbers, `fields` lists 1–10 numeric fields (not `field`), one bar per field, first leading. Tags may count a row in several groups. |
+| Parts of a whole | `donut` | One mutually exclusive `group`, few categories, positive total, no negative amounts; `fields` with one entry to sum a number. |
+| Trend | `line`, `sparkline` | Chronologically sortable `group` such as ISO day; `fields` (line 1–10, sparkline 1) with aggregation and units. Use recorded observations only. |
+| Concentration | `heatmap` | `group` and aggregate over `fields` with one entry. Include numbers; never rely on hue alone. |
 | Which items need attention? | `matrix`, `timeline` | `field` status/checkbox for matrix, date/datetime for timeline. Status values render as pills coloured by [condition](presentation.md#status-conditions); charts don't colour by status. |
 | Inspect or act | `table` | `viewId` controls columns. `action` names **one** checkbox or option-backed status for editors. Omit for monitoring. |
 | Where? | `map` | Workspace `imageFileId`, `field` and `pins:[{"recordId":"…","x":25,"y":60}]` in percent from top left. Use stable record IDs. |

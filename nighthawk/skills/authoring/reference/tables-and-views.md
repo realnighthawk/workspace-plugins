@@ -26,7 +26,9 @@ that failed: **values** (`schema.fields`), **components**
 `notes` names the text field that explains a status; tables show it when the
 reader points at the cell, records show it beside the status. Optional
 `presentation.units` names a number's currency or unit (`{"cost":"JPY"}`);
-`presentation.icons` maps options to shared icon names. Readers filter and
+`presentation.icons` maps options to shared icon names. For charts,
+`presentation.intervals` and `presentation.directions` say what a number means
+([charts](presentation.md#charts)). Readers filter and
 sort with chips above the rows; a view's own `filters` and `sorts` are what
 everyone starts from.
 

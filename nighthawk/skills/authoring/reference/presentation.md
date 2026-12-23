@@ -68,7 +68,8 @@ To convert without loss:
 1. Read every row with `fields:[<field>]`, following `nextOffset`. Keep the ID,
    value and record version of each row. Count rows per value.
 2. Retype the field. Then replace the schema with the full field map and add
-   `presentation.options` in workflow order, keeping existing presentation keys.
+   `presentation.options` in workflow order (for a `number`: `units`), keeping
+   existing presentation keys.
 3. Restore values with `updateRecord` ops (≤200 per call) using the new record
    versions. Read again and compare per-value counts with step 1.
 
@@ -90,15 +91,33 @@ fields and dashboard `matrix` and `timeline` panels.
 
 ## Charts
 
-Charts don't use status colours. Bars use one accent colour (red for negative
-values), donut segments follow palette order and heatmaps vary intensity. To
-show status by colour, use a board or a `matrix` panel. A chart shows one
-series. Multiple `line` panels on a Dashboard share a time axis. There are no
-pie (use `donut`), area, scatter, stacked or multi-series charts.
+Archive picks every colour; never describe one. Bar and line compare 1–10
+measures over the same categories (`fields` on a panel, `measures` on a chart
+view), the first one leading; donut, heatmap and sparkline take one. Charts
+don't use status colours. Categories follow meaning: dates chronologically,
+numbers ascending, options in option order, anything else in record order (the
+view's sorts, else the order the records were written), so write a sequence
+in order. Group by `name` for one bar per record. Multiple `line` panels on a
+Dashboard share a time axis. There are no pie (use `donut`), area, scatter or
+stacked charts, log scales, or emphasis of one record.
+
+State what numbers mean once, on the table, never per chart:
+
+- `presentation.intervals`: `{"Score":["CI low","CI high"]}`, low then high
+  number fields. A category made of one record draws a whisker.
+- `presentation.directions`: `higher-better` or `lower-better` per number
+  field. A measure that goes below zero is toned by side, and the chart writes
+  the hint ("Higher is better"). Without one a negative value is not marked.
+
+Keep numbers in `number` fields with `presentation.units`, never text such as
+"45.8 s" or "73.3–88.3": a chart cannot read text. Convert as in
+[retype a column](#retype-a-column-that-already-has-values), restoring
+values with `setProperty`.
 
 | Question | Use |
 |---|---|
 | How many in each state? | Table view `layout:"chart"`, `chartKind:"bar"`, `group` |
+| Compare measures per item (A vs B per benchmark) | `chartKind:"bar"`, `group:"name"`, `aggregate:"sum"`, `measures:["A","B"]` |
 | Share of a whole (≤6 states) | `chartKind:"donut"` |
 | Change over time | `chartKind:"line"` grouped by an ISO date field |
 | Where is it concentrated? | `chartKind:"heatmap"` |
@@ -107,7 +126,7 @@ pie (use `donut`), area, scatter, stacked or multi-series charts.
 | Single number, goal, list | `metric`, `progress`, `matrix`, `sparkline` panels |
 
 Chart views take `aggregate` (`count` by default, or `sum`, `avg`, `min`,
-`max` with a numeric `measure`). Add views with `insertView` on the table page.
+`max` with numeric `measures`). Add views with `insertView` on the table page.
 To place a chart in a Doc, embed that view
 (`{"kind":"view","tableId":"…","viewId":"by-state"}`) or a panel
 (`{"kind":"view","id":"held","panel":{"tableId":"…","kind":"metric","where":{"stage":"Held"}}}`).
