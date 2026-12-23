@@ -99,7 +99,7 @@ numbers ascending, options in option order, anything else in record order (the
 view's sorts, else the order the records were written), so write a sequence
 in order. Group by `name` for one bar per record. Multiple `line` panels on a
 Dashboard share a time axis. There are no pie (use `donut`), area, scatter or
-stacked charts, log scales, or emphasis of one record.
+stacked charts or log scales.
 
 State what numbers mean once, on the table, never per chart:
 
@@ -108,6 +108,14 @@ State what numbers mean once, on the table, never per chart:
 - `presentation.directions`: `higher-better` or `lower-better` per number
   field. A measure that goes below zero is toned by side, and the chart writes
   the hint ("Higher is better"). Without one a negative value is not marked.
+- `presentation.qualifiers`: `{"Δ":"Verdict"}` names the status field whose
+  [conditions](#status-conditions) mark each record's value: significant or
+  not, production or superseded. Bars take that condition's tone (`inactive`
+  recedes) and it wins over a direction. Options without a condition keep the
+  series colour, so leave the one you want to stand out without a condition.
+
+Archive sizes every chart and list from its content, so nothing scrolls inside
+a panel; slides and cards show the leading rows and "+N more".
 
 Keep numbers in `number` fields with `presentation.units`, never text such as
 "45.8 s" or "73.3–88.3": a chart cannot read text. Convert as in
