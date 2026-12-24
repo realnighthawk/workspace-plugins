@@ -38,7 +38,11 @@ at the new revision to undo. Never infer a route from unpinned notes.
 | Compare alternatives | `scenarios` | `register` |
 | Coordinate assignments or travel | `plan` | `register` |
 
-Check `notebooks[name]` in the catalog. Use only listed shapes. Supply 2–24
+Read `workspace_list_pages` with `shapes:true`. When present,
+`capabilities[shape]` describes the reader task, underlying surface,
+interaction and item limit. `items[shape]` lists accepted fields, not every
+feature of the underlying editor. Check `notebooks[name]` for compatibility.
+Only the opener requires the first shape. Use only listed shapes. Supply 2–24
 titled pages in reading order; one create saves the notebook, index and all
 children atomically. Only `register` and `prompts` accept local `pageId:"@2"`
 (second page, not second item). Example `definition`:
@@ -59,6 +63,11 @@ Use the same shapes alone or as children. Check `items[shape]` for fields
 (`?` optional). Supply content and order, not layout.
 
 - Storyboard → `frames`; scrub through image changes → `stages` (image + text).
+  When `items.frames` includes `diagram`, supply Mermaid in `diagram` with
+  optional title and notes, without image or pins. When `items.frames` lists
+  `secondary`, combine `text` with `secondary` for contrasting explanations,
+  or use `text` as the caption for a diagram or image. For a traceable
+  relationship map use a `network` page instead.
   Keep private cues in `notes`. Reuse pin IDs for matching parts across stages.
 - Label an image → `plate`; follow ordered stops → `route`. Use a ready image
   File page ID in `imageFileId`. Pins need `label` and `x,y` in 0–1 from top
@@ -130,13 +139,11 @@ substitute real IDs, and confirm `viewId` belongs to that table.
 Keep each column meaningful when stacked. Put wide tables on their own row.
 A `table` block is stored as a linked table with inferred types. Use it for
 reference grids. For records a reader will filter, group or chart, create a
-typed table ([presentation](presentation.md#filters)) and embed its view.
+[table page](tables-and-views.md) and embed its view.
 Use a pagelink for the source or next step. A table cell is plain text.
 
 ## Quality gate
 
-- Complete the [presentation checklist](presentation.md#checklist): icons,
-  descriptions, typed fields, views and panels.
 - Read the saved version. Compare title, parent, child order, IDs and preserved
   fields against the pre-edit read. On conflict, reconcile against the new read.
 - Open referenced tables, records, views and files with the audience's access

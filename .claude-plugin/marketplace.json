@@ -11,8 +11,8 @@
   "plugins": [
     {
       "name": "nighthawk",
-      "description": "Archive authoring plus travel, project, DIY, research, journal and operations skills. The Archive MCP server can edit or delete content, send chat messages, publish public links, and change workspace access.",
-      "version": "0.3.11",
+      "description": "Archive authoring plus travel, project, DIY, research, study lab, journal and operations skills. The Archive MCP server can edit or delete content, send chat messages, publish public links, and change workspace access.",
+      "version": "0.3.12",
       "source": "./nighthawk",
       "category": "productivity",
       "homepage": "https://archive.nighthawklabs.org",

@@ -5,37 +5,26 @@ repeat imports. Look up the existing row before creating a duplicate. For a
 trend, store one observation per timestamp; today's state cannot reconstruct
 yesterday's history.
 
-## Create a table in one call, layer by layer
+## Create a table in one call
 
-Send everything with `workspace_create_page` (add `parentId` inside a
-notebook). Archive checks the layers in order and an error names the first
-that failed: **values** (`schema.fields`), **components**
-(`schema.presentation`), **frame** (`definition` views), then each record.
+Send records with `workspace_create_page` (add `parentId` inside a notebook).
+Archive reads the types and column order from them and adds the full list, a
+board and a calendar where the fields allow.
 
 ```json
 {"spaceId":"<space>","preset":"table","title":"Work items",
- "schema":{"fields":{"stage":"status","why":"longtext","due":"date","done":"checkbox"},
-  "presentation":{"options":{"stage":["Ready","Blocked","Done"]},
-   "conditions":{"stage":{"Ready":"planned","Blocked":"failed","Done":"done"}},"notes":{"stage":"why"}}},
- "definition":{"defaultViewId":"open","views":[
-  {"id":"open","name":"Open","layout":"table","fields":["stage","due"],"filters":[{"field":"done","op":"is_not","value":"true"}],"sorts":[{"field":"due","direction":"asc"}]},
-  {"id":"stages","name":"By stage","layout":"chart","chartKind":"bar","group":"stage"}]},
- "records":[{"title":"Review","properties":{"stage":"Blocked","why":"Waiting on access","due":"2027-01-08"}}]}
+ "schema":{"presentation":{"conditions":{"stage":{"Ready":"planned","Blocked":"failed","Done":"done"}},"notes":{"stage":"why"}}},
+ "records":[{"title":"Review","properties":{"stage":"Blocked","why":"Waiting on access","due":"2027-01-08","done":false}}]}
 ```
 
-`notes` names the text field that explains a status; tables show it when the
-reader points at the cell, records show it beside the status. Optional
-`presentation.units` names a number's currency or unit (`{"cost":"JPY"}`);
-`presentation.icons` maps options to shared icon names. For charts,
-`presentation.intervals` and `presentation.directions` say what a number means
-([charts](presentation.md#charts)). Readers filter and
-sort with chips above the rows; a view's own `filters` and `sorts` are what
-everyone starts from.
-
-Choose types for the reader: only `status` and `tag` fields get value
-checklists, coloured cells and board columns. Colour comes from
-[conditions](presentation.md#status-conditions), never label words. See
-[presentation](presentation.md) for `table` block inference and charts.
+A field named in `conditions` or `notes` is a status. Other short text becomes
+one when values repeat: at least four values, at most 12 distinct. State a type
+in `schema.fields` when the records can't show it; then list every field.
+`presentation.options` sets workflow order and `units` a number's currency or
+unit (`{"cost":"JPY"}`). `definition.views` replaces the default views, so send
+it only for a view the person asked for. Errors name the layer that failed:
+**values** (fields), **components** (presentation), **frame** (views), then
+each record. See [meaning and charts](presentation.md).
 
 For an existing table, inspect `workspace_read_table` with `pageId` and
 `select:"schema"` before inserting. A schema **replacement** needs a full read:

@@ -58,7 +58,7 @@ external resources, scripts, event handlers and `foreignObject`. SVG renders
 as an image; don't depend on page CSS, JavaScript or clickable inner elements.
 
 ```svg
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 100" width="400" height="100">
   <title>Request path</title><desc>Client sends a request to the API.</desc>
   <rect width="400" height="100" fill="white"/>
   <path d="M124 50H272m-10-8 10 8-10 8" stroke="#36597d" stroke-width="2" fill="none"/>
@@ -68,13 +68,12 @@ as an image; don't depend on page CSS, JavaScript or clickable inner elements.
 </svg>
 ```
 
-1. Validate XML and render at target size. Encode UTF-8 bytes as standard
-   Base64 (no data URL prefix). Create a `file` page, then call
-   `workspace_upload_file` with `spaceId`, `pageId`, `name:"topology.svg"`,
-   `contentType:"image/svg+xml"`, and `base64`. Upload replaces current bytes.
+1. Validate XML and render at target size. Create a `file` page, then call
+   `workspace_upload_file` with `spaceId`, `pageId`, `name:"topology.svg"` and
+   the source as `text`, never Base64. HTML works the same way. Upload replaces current bytes.
 2. Reference that page as `{"id":"topology","kind":"file","fileId":"<file-page-id>"}`
    in a Doc, or `imageFileId` in a Canvas, Deck or Dashboard. Check access and
-   MIME type. Publishing spatial media can expose the image; avoid private data.
+   MIME type. Publishing exposes the images, SVG and HTML a page shows; avoid private data.
 3. For live overlays use a Dashboard `map` with pins, not numbers burned into
    the SVG. A drawing alone is a snapshot; label its observation date if relevant.
 

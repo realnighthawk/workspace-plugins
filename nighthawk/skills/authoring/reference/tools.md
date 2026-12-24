@@ -185,7 +185,7 @@ the image. See [visual authoring](visuals.md).
 Upload to a File page, replacing its current file. Create the
 File page first with workspace_create_page if needed.
 
-Required: `pageId`, `name`, and exactly one of `base64`, `url` (public HTTPS
+Required: `pageId`, `name`, and exactly one of `text` (SVG or HTML source), `base64` (binary), `url` (public HTTPS
 image) or `asset` (staged stdio image). Maximum 8 MiB.
 
 ### `workspace_download_attachment`

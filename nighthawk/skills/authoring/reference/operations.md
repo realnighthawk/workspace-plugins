@@ -70,17 +70,13 @@ are replaced as a unit. Read the item before changing its filters or panel.
 
 Blocks use plain `insert` (`block`), `update`, `move`, `delete`. Insert/move
 also accept `parentId`. Moves carry the subtree. Delete cascades unless
-`children:"promote"`. `setMeta` is partial. On a notebook, set `icon` to an
-object such as `{"name":"book"}` (name, emoji or file), or `null` to clear it.
-Never send a bare icon string. A `name` is one of the
-[shared icon names](presentation.md#icons); Archive rejects any other name and
-lists the allowed ones. Other pages take their icon from their kind.
+`children:"promote"`. `setMeta` is partial. Archive picks
+icons and covers, and draws each notebook's title, description and child list;
+never repeat them in the body. Only when a person asks for another notebook
+icon, set `icon` to `{"name":"book"}` or `{"emoji":"🛰️"}`, or `null` to clear
+it; a wrong name returns the allowed list.
 
-Archive draws each notebook's cover, title, description and child list. Never
-repeat them in the body. Set a missing notebook icon and a description on
-every notebook and browsable page ([checklist](presentation.md)). Replace an icon, cover or
-description a person chose only when asked.
-For notebook and page covers, call `workspace_list_pages` without `shapes`.
+For a cover a person asks for, call `workspace_list_pages` without `shapes`.
 Choose a `preset:"file"` page in the same workspace with a ready image.
 Use its **top-level `id`** in `{"op":"setMeta","coverFileId":"<File page id>"}`.
 The nested `file.id` is for attachment previews, not covers. Clear with
@@ -100,7 +96,8 @@ layout-item edits. Use `workspace_move_page` to preserve history. Archive via
 
 Confirm before publishing: anyone with the live link can read it without sign-in.
 Revocation cannot recall copies. Republishing after unpublishing changes the URL.
-Check spatial images for sensitive content. Private attachments, embedded live
+Check spatial images for sensitive content. SVG and HTML figures in
+a published Doc are public too. Other attachments, embedded live
 panels and speaker notes are omitted. Dashboards are workspace-only. Respect
 permissions; only owners manage members and provider connections.
 

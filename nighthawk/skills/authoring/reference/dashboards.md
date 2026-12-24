@@ -19,6 +19,7 @@ real IDs and fields. No dimensions, styles or repeated source IDs are necessary.
 ]}
 ```
 
+`{"tableId":"<table>"}` alone gives a count, status bars, a timeline and the records.
 Use a definition-level `tableId` or `sourceId` as the default for new panels.
 Archive resolves it on write. Individual explicit sources override the default.
 `group` implies bars, `viewId` implies a table, and an otherwise untyped data
