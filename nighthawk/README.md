@@ -4,7 +4,7 @@
 
 Claude Code plugin for an [Archive](https://archive.nighthawklabs.org) workspace.
 It includes the `authoring` skill and seven domain guides (travel, project, build, research, study-lab, journal and operations) and connects to the Archive MCP
-server at `https://archive-api.nighthawklabs.org/mcp`. A self-hosted deployment
+server at `https://api.nighthawklabs.org/archive/mcp`. A self-hosted deployment
 can be configured with its own HTTPS `/mcp` URL.
 
 ## Domain skills
@@ -33,7 +33,7 @@ marketplace and install `nighthawk`:
 ```
 
 The plugin connects to Archive cloud at
-`https://archive-api.nighthawklabs.org/mcp`. On first use, Claude Code
+`https://api.nighthawklabs.org/archive/mcp`. On first use, Claude Code
 discovers Archive's OAuth metadata and opens the browser to sign in with your
 Archive account. The plugin stores no token itself and reads no credential
 files.

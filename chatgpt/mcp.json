@@ -3,7 +3,7 @@
   "mcpServers": {
     "archive": {
       "type": "streamable-http",
-      "url": "https://archive-api.nighthawklabs.org/mcp",
+      "url": "https://api.nighthawklabs.org/archive/mcp",
       "extensions": {
         "com.openai": {
           "auth": {
@@ -14,7 +14,7 @@
               "mode": "cimd"
             },
             "authorizationServerBase": "https://clerk.nighthawklabs.org",
-            "resource": "https://archive-api.nighthawklabs.org/mcp",
+            "resource": "https://api.nighthawklabs.org/archive/mcp",
             "baseScopes": [
               "openid",
               "profile",

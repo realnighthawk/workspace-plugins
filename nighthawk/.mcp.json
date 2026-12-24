@@ -2,7 +2,7 @@
   "mcpServers": {
     "archive": {
       "type": "http",
-      "url": "https://archive-api.nighthawklabs.org/mcp"
+      "url": "https://api.nighthawklabs.org/archive/mcp"
     }
   }
 }
