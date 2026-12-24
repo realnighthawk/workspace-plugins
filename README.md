@@ -24,6 +24,17 @@ public links, and changing workspace access. See
 [nighthawk/README.md](nighthawk/README.md) for the complete capability,
 privacy, support and self-hosting details.
 
+### Waypoint
+
+[Waypoint](https://waypoint.nighthawklabs.org) lets your agents use the machines you own. Its plugin connects to the hosted one, where you sign in, or
+to your own:
+
+```text
+claude plugin marketplace add realnighthawk/workspace-plugins
+claude plugin install waypoint@nighthawk
+claude plugin install waypoint@nighthawk --config url=http://localhost:8100/hub/mcp   # your own instead
+```
+
 ## Repository layout
 
 ```text
@@ -37,6 +48,7 @@ privacy, support and self-hosting details.
 │   ├── README.md
 │   ├── LICENSE
 │   └── skills/                       shared authoring and domain guides
+├── waypoint/                         the Waypoint plugin for Claude Code
 └── chatgpt/                          ChatGPT Agent Plugins package
     ├── plugin.json
     ├── mcp.json
