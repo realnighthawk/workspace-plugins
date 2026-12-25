@@ -1,13 +1,13 @@
 {
   "name": "waypoint",
   "displayName": "Waypoint",
-  "description": "Use the machines you own: the tools on your Mac, your server and your Raspberry Pi, through one door. You choose what is allowed on each machine. Tools can read and change what you allow there.",
-  "version": "0.1.0",
+  "description": "Use the devices you own: the tools on your Mac, your iPhone, your server and your Raspberry Pi, through one door. You choose what is allowed on each. Tools can read and change what you allow there.",
+  "version": "0.2.0",
   "author": { "name": "Nighthawk Labs", "url": "https://waypoint.nighthawklabs.org" },
   "homepage": "https://waypoint.nighthawklabs.org",
   "repository": "https://github.com/realnighthawk/workspace-plugins",
   "license": "Apache-2.0",
-  "keywords": ["waypoint", "mcp", "devices", "mac", "raspberry-pi"],
+  "keywords": ["waypoint", "mcp", "devices", "mac", "iphone", "raspberry-pi"],
   "userConfig": {
     "url": {
       "type": "string",

@@ -21,7 +21,7 @@
     },
     {
       "name": "waypoint",
-      "description": "Use the machines you own: the tools on your Mac, your server and your Raspberry Pi, through one door. Hosted, or your own.",
+      "description": "Use the devices you own: the tools on your Mac, your iPhone, your server and your Raspberry Pi, through one door. Hosted, or your own.",
       "source": "./waypoint",
       "category": "productivity",
       "homepage": "https://waypoint.nighthawklabs.org",

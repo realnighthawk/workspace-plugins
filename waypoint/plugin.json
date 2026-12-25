@@ -1,0 +1,32 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "waypoint",
+  "version": "0.2.0",
+  "description": "Use the devices you own: the tools on your Mac, your iPhone, your server and your Raspberry Pi, through one door. You choose what is allowed on each. Tools can read and change what you allow there.",
+  "author": { "name": "Nighthawk Labs", "url": "https://waypoint.nighthawklabs.org" },
+  "homepage": "https://waypoint.nighthawklabs.org",
+  "repository": "https://github.com/realnighthawk/workspace-plugins",
+  "license": "Apache-2.0",
+  "keywords": ["waypoint", "mcp", "devices", "mac", "iphone", "raspberry-pi"],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "skills/waypoint/SKILL.md",
+      "interface": {
+        "displayName": "Waypoint",
+        "shortDescription": "Use the devices you own",
+        "longDescription": "Waypoint lets your agent use the tools on your own devices: the calendar, reminders, notes and Chrome on your Mac, places, alarms and messages on your iPhone, and the services on your server or Raspberry Pi. You choose what is allowed on each device, and each keeps a log of every use.",
+        "developerName": "Nighthawk Labs",
+        "category": "Productivity",
+        "capabilities": [],
+        "websiteURL": "https://waypoint.nighthawklabs.org",
+        "logo": "./assets/logo.png",
+        "composerIcon": "./assets/logo.png",
+        "defaultPrompt": [
+          "What is on my calendar today?",
+          "Remind me to call the bank on Monday at 10",
+          "Start directions to the airport on my phone"
+        ]
+      }
+    }
+  }
+}
