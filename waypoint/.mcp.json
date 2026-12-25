@@ -1,5 +1,0 @@
-{
-  "mcpServers": {
-    "waypoint": { "type": "http", "url": "${user_config.url}" }
-  }
-}
