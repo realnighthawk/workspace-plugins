@@ -1,6 +1,6 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
-  "name": "archive",
+  "name": "nighthawk-archive",
   "version": "0.2.14",
   "description": "Read and write your Archive workspace with skills for travel, projects, DIY, research, study labs, journals and operations.",
   "author": {
